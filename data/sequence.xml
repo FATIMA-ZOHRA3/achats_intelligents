@@ -1,0 +1,9 @@
+<odoo noupdate="1">
+    <record id="seq_achat_demande" model="ir.sequence">
+        <field name="name">Demande d'achat</field>
+        <field name="code">achat.demande</field>
+        <field name="prefix">DA/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

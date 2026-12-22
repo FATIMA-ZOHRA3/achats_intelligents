@@ -1,0 +1,90 @@
+<odoo>
+    <record id="demande_tree" model="ir.ui.view">
+        <field name="name">achat.demande.tree</field>
+        <field name="model">achat.demande</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="objet"/>
+                <field name="user_id"/>
+                <field name="date_souhaitee"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'envoyee'"
+                       decoration-warning="state == 'en_cours'"
+                       decoration-success="state == 'traitee'"
+                       decoration-danger="state == 'refusee'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="demande_form" model="ir.ui.view">
+        <field name="name">achat.demande.form</field>
+        <field name="model">achat.demande</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_envoyer" string="Envoyer" type="object" class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'brouillon')]}"/>
+                    <button name="action_creer_demandes_prix" string="Créer les demandes de prix"
+                            type="object" class="btn-primary" groups="purchase.group_purchase_user"
+                            attrs="{'invisible': [('state', 'not in', ('envoyee', 'en_cours'))]}"/>
+                    <button name="action_refuser" string="Refuser" type="object"
+                            groups="purchase.group_purchase_user"
+                            attrs="{'invisible': [('state', 'not in', ('envoyee', 'en_cours'))]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="brouillon,envoyee,en_cours,traitee"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_commandes" type="object" class="oe_stat_button"
+                                icon="fa-shopping-cart" groups="purchase.group_purchase_user">
+                            <field name="order_count" widget="statinfo" string="Demandes de prix"/>
+                        </button>
+                    </div>
+                    <h1><field name="name"/></h1>
+                    <group>
+                        <group>
+                            <field name="objet" attrs="{'readonly': [('state', '!=', 'brouillon')]}"/>
+                            <field name="date_souhaitee" attrs="{'readonly': [('state', '!=', 'brouillon')]}"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Articles">
+                            <field name="line_ids" attrs="{'readonly': [('state', '!=', 'brouillon')]}">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantite"/>
+                                    <field name="uom_id" groups="uom.group_uom"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Traitement" groups="purchase.group_purchase_user">
+                            <group>
+                                <field name="fournisseur_ids" widget="many2many_tags"/>
+                                <field name="motif_refus"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="demande_action" model="ir.actions.act_window">
+        <field name="name">Demandes d'achat</field>
+        <field name="res_model">achat.demande</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_racine" name="Demandes d'achat" sequence="35"
+              groups="group_demandeur"/>
+    <menuitem id="menu_demandes" name="Demandes" parent="menu_racine" action="demande_action"/>
+</odoo>

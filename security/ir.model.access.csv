@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_demande_demandeur,demande demandeur,model_achat_demande,group_demandeur,1,1,1,0
+access_demande_acheteur,demande acheteur,model_achat_demande,purchase.group_purchase_user,1,1,1,0
+access_demande_responsable,demande responsable,model_achat_demande,purchase.group_purchase_manager,1,1,1,1
+access_ligne_demandeur,ligne demandeur,model_achat_demande_ligne,group_demandeur,1,1,1,1

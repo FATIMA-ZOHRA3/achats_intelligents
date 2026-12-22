@@ -1,0 +1,53 @@
+<odoo>
+    <record id="rule_demande_societe" model="ir.rule">
+        <field name="name">Demande : société</field>
+        <field name="model_id" ref="model_achat_demande"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_demande_lire_siennes" model="ir.rule">
+        <field name="name">Demandeur : lire et créer ses demandes</field>
+        <field name="model_id" ref="model_achat_demande"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_demandeur'))]"/>
+        <field name="perm_write" eval="False"/>
+    </record>
+    <record id="rule_demande_modifier_brouillon" model="ir.rule">
+        <field name="name">Demandeur : modifier ses brouillons</field>
+        <field name="model_id" ref="model_achat_demande"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('state', '=', 'brouillon')]</field>
+        <field name="groups" eval="[(4, ref('group_demandeur'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_demande_acheteur" model="ir.rule">
+        <field name="name">Acheteur : toutes les demandes</field>
+        <field name="model_id" ref="model_achat_demande"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('purchase.group_purchase_user'))]"/>
+    </record>
+
+    <record id="rule_ligne_lire_siennes" model="ir.rule">
+        <field name="name">Demandeur : lire ses lignes</field>
+        <field name="model_id" ref="model_achat_demande_ligne"/>
+        <field name="domain_force">[('demande_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_demandeur'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_ligne_modifier_brouillon" model="ir.rule">
+        <field name="name">Demandeur : lignes des brouillons</field>
+        <field name="model_id" ref="model_achat_demande_ligne"/>
+        <field name="domain_force">[('demande_id.user_id', '=', user.id), ('demande_id.state', '=', 'brouillon')]</field>
+        <field name="groups" eval="[(4, ref('group_demandeur'))]"/>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="rule_ligne_acheteur" model="ir.rule">
+        <field name="name">Acheteur : toutes les lignes</field>
+        <field name="model_id" ref="model_achat_demande_ligne"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('purchase.group_purchase_user'))]"/>
+    </record>
+</odoo>
